@@ -45,15 +45,30 @@ export const deleteCategoria = (id: number): boolean => {
   return result.changes > 0;
 };
 
-// Reordenar categorías: recibe un array de ids en el nuevo orden
 export const reordenarCategorias = (ids: number[]): CategoriaDB[] => {
-  // Usamos una transacción para actualizar todos los órdenes
+  // Obtener todas las categorías actuales
+  const all = getAllCategorias();
+  const allIds = all.map((c) => c.id);
+
+  // Verificar que todos los IDs enviados existan
+  const missing = ids.filter((id) => !allIds.includes(id));
+  if (missing.length > 0) {
+    throw new Error(`IDs no encontrados: ${missing.join(', ')}`);
+  }
+
+  // Verificar que el array contenga todos los IDs (sin faltantes)
+  if (ids.length !== allIds.length) {
+    throw new Error('Debe enviar todos los IDs de categorías');
+  }
+
+  // Realizar la actualización en una transacción
   const updateStmt = db.prepare('UPDATE categorias SET orden = ? WHERE id = ?');
   const transaction = db.transaction((ids: number[]) => {
     ids.forEach((id, index) => {
-      updateStmt.run(index, id);
+      updateStmt.run(index, id); // asigna orden = índice (0,1,2,...)
     });
   });
   transaction(ids);
+
   return getAllCategorias();
 };

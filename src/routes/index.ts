@@ -3,7 +3,7 @@ import categoriaRoutes from './categoriaRoutes';
 import productoRoutes from './productoRoutes';
 import * as categoriaService from '../services/categoriaService';
 import * as productoService from '../services/productoService';
-import { getCategoria } from '../controllers/categoriaController';
+import * as categoriaController from '../controllers/categoriaController';
 
 const toCategoria = (db: any) => ({
   id: String(db.id),
@@ -22,10 +22,12 @@ const toProducto = (db: any) => ({
 
 const router = Router();
 
+router.post('/categorias/reordenar', categoriaController.reordenarCategorias);
+// Rutas de categorías y productos
 router.use('/categorias', categoriaRoutes);
 router.use('/productos', productoRoutes);
 
-// Endpoint para obtener todo (categorías + productos) en un solo objeto
+// Endpoint para obtener todo
 router.get('/todo', (req, res) => {
   const categorias = categoriaService.getAllCategorias().map(toCategoria);
   const productos = productoService.getAllProductos().map(toProducto);

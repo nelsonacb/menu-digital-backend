@@ -47,13 +47,18 @@ export const deleteCategoria = (req: Request, res: Response) => {
 };
 
 export const reordenarCategorias = (req: Request, res: Response) => {
-  const { ids } = req.body;
-  if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string')) {
-    return res
-      .status(400)
-      .json({ error: 'Se requiere un array de IDs (strings)' });
+  console.log('🔵 Petición recibida en reordenarCategorias');
+  try {
+    const { ids } = req.body;
+    if (!Array.isArray(ids) || ids.some((id) => typeof id !== 'string')) {
+      return res
+        .status(400)
+        .json({ error: 'Se requiere un array de IDs (strings)' });
+    }
+    const idsNumber = ids.map((id) => parseInt(id, 10));
+    const reordenadas = categoriaService.reordenarCategorias(idsNumber);
+    res.json(reordenadas.map(toCategoria));
+  } catch (error: any) {
+    res.status(400).json({ error: error.message });
   }
-  const idsNumber = ids.map((id) => parseInt(id));
-  const reordenadas = categoriaService.reordenarCategorias(idsNumber);
-  res.json(reordenadas.map(toCategoria));
 };
