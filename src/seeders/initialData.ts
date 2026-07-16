@@ -149,7 +149,7 @@ export const productosSeed: SeedProducto[] = [
     categoriaNombre: 'Cafés',
   },
   {
-    nombre: 'Capuchino',
+    nombre: 'Frapuchino',
     descripcion: '',
     precio: 1100,
     precioUSD: 1.9,
@@ -638,7 +638,7 @@ export const productosSeed: SeedProducto[] = [
     categoriaNombre: 'Entrantes Fríos',
   },
   {
-    nombre: 'Nacho con guacamole',
+    nombre: 'Nachos con guacamole',
     descripcion: '',
     precio: 1300,
     precioUSD: 2,
